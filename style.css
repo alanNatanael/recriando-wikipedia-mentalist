@@ -1,0 +1,162 @@
+/* =========================
+   Reset básico
+========================= */
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* =========================
+   Listas e links
+========================= */
+ul {
+  list-style: none;
+  padding-left: 5px;
+  margin: 0;
+}
+
+a {
+  color: blue;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+a:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 3px;
+}
+
+/* =========================
+   Skip link (acessibilidade)
+========================= */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 10px;
+  background: #000;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  left: 10px;
+}
+
+/* =========================
+   Barra superior
+========================= */
+.bar {
+  background-color: #f9f9fb;
+  padding: 15px;
+  border-top: solid 1px #cdcdcd;
+  border-bottom: solid 1px #cdcdcd;
+}
+
+/* =========================
+   Grid principal
+========================= */
+.content {
+  max-width: 1440px;
+  margin: auto;
+
+  display: grid;
+  gap: 3rem;
+
+  grid-template-areas: "sidebar main anchors";
+  grid-template-columns: minmax(180px, 15rem) minmax(0, 2.5fr) minmax(180px, 15rem);
+
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* =========================
+   Áreas do grid
+========================= */
+.sidebar {
+  grid-area: sidebar;
+  border-right: solid 1px #cdcdcd;
+  padding-right: 15px;
+}
+
+.main {
+  grid-area: main;
+  padding: 0 10px;
+}
+
+.anchors {
+  grid-area: anchors;
+  border-left: solid 1px #cdcdcd;
+  padding-left: 15px;
+}
+
+/* =========================
+   Estilo do artigo (Wikipedia feel)
+========================= */
+.main article {
+  max-width: 78ch; /* largura confortável para leitura */
+}
+
+.main h1 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+}
+
+.main h2 {
+  margin-top: 24px;
+  border-bottom: 1px solid #cdcdcd;
+  padding-bottom: 6px;
+}
+
+.main p {
+  margin: 10px 0;
+}
+
+/* =========================
+   Sidebar e índice fixos
+========================= */
+.sidebar,
+.anchors {
+  height: fit-content;
+  position: sticky;
+  top: 16px;
+}
+
+/* =========================
+   Rodapé
+========================= */
+.footer {
+  min-height: 100px;
+  border-top: solid 1px #cdcdcd;
+  margin-top: 24px;
+  padding: 16px;
+}
+
+/* =========================
+   Responsivo (mobile)
+========================= */
+@media (max-width: 960px) {
+  .content {
+    grid-template-areas:
+      "main"
+      "sidebar"
+      "anchors";
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar,
+  .anchors {
+    position: static;
+    border: none;
+    padding: 0;
+  }
+
+  .main {
+    padding: 0;
+  }
+}
